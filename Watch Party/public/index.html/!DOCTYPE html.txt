@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Watch Party Player</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #111;
+    color: white;
+    margin: 0;
+    text-align: center;
+}
+
+h2 {
+    margin: 10px;
+}
+
+.container {
+    display: flex;
+    height: 90vh;
+}
+
+/* VIDEO AREA */
+.video-box {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+iframe {
+    width: 95%;
+    height: 80%;
+    border: none;
+    background: black;
+}
+
+/* PLAYLIST */
+.list {
+    flex: 1;
+    background: #222;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.item {
+    background: #333;
+    margin: 8px 0;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.item:hover {
+    background: #555;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>🎥 Watch Party Player</h2>
+
+<div class="container">
+
+    <!-- VIDEO -->
+    <div class="video-box">
+
+        <iframe id="video" allowfullscreen></iframe>
+
+        <button onclick="toggleFullScreen()">⛶ Fullscreen Toggle</button>
+
+    </div>
+
+    <!-- PLAYLIST -->
+    <div class="list">
+
+        <div class="item" onclick="playVideo('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+            Video 1
+        </div>
+
+        <div class="item" onclick="playVideo('https://www.youtube.com/embed/ScMzIvxBSi4')">
+            Video 2
+        </div>
+
+        <div class="item" onclick="playVideo('https://www.youtube.com/embed/tgbNymZ7vqY')">
+            Video 3
+        </div>
+
+        <div class="item" onclick="playVideo('https://www.youtube.com/embed/kJQP7kiw5Fk')">
+            Video 4
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const video = document.getElementById("video");
+
+let isFull = false;
+
+// ▶️ play video
+function playVideo(url) {
+    video.src = url;
+
+    setTimeout(() => {
+        openFullScreen();
+        isFull = true;
+    }, 300);
+}
+
+// 🔘 toggle fullscreen
+function toggleFullScreen() {
+    if (!isFull) {
+        openFullScreen();
+        isFull = true;
+    } else {
+        closeFullScreen();
+        isFull = false;
+    }
+}
+
+// 🔳 enter fullscreen
+function openFullScreen() {
+    if (video.requestFullscreen) {
+        video.requestFullscreen();
+    } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen();
+    } else if (video.msRequestFullscreen) {
+        video.msRequestFullscreen();
+    }
+}
+
+// ❌ exit fullscreen
+function closeFullScreen() {
+    if (document.exitFullscreen) {
+        document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+    }
+
+    video.pause();
+}
+
+// 🔁 sync if user presses ESC
+document.addEventListener("fullscreenchange", sync);
+document.addEventListener("webkitfullscreenchange", sync);
+document.addEventListener("msfullscreenchange", sync);
+
+function sync() {
+    if (!document.fullscreenElement &&
+        !document.webkitFullscreenElement &&
+        !document.msFullscreenElement) {
+
+        isFull = false;
+        video.pause();
+    }
+}
+</script>
+
+</body>
+</html>
